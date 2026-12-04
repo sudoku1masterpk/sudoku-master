@@ -1,0 +1,58 @@
+﻿<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Sudoku Master — Play, Learn & Improve</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo"></div><div><h1>Sudoku Master</h1><p>Play smarter. Learn every day.</p></div></div>
+  <div class="top-actions"><span class="pill">✦ No ads · Free to play</span><button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button></div>
+</header>
+<main class="layout">
+<section class="panel game-panel">
+  <div class="game-head"><div><h2>Classic Sudoku</h2><div class="sub" id="gameLabel">A fresh puzzle is waiting for you</div></div>
+    <div class="difficulty" id="difficulty"><button data-level="Easy" class="active">Easy</button><button data-level="Medium">Medium</button><button data-level="Hard">Hard</button><button data-level="Expert">Expert</button></div>
+  </div>
+  <div class="metrics">
+    <div class="metric"><span>Time</span><strong id="timer">00:00</strong></div>
+    <div class="metric"><span>Mistakes</span><strong id="mistakes">0 / 3</strong></div>
+    <div class="metric"><span>Filled</span><strong id="filled">0%</strong></div>
+  </div>
+  <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="Sudoku puzzle"></div></div>
+  <div class="board-tools">
+    <div class="tool-group"><button class="secondary" id="undoBtn">↶ Undo</button><button class="secondary" id="eraseBtn">⌫ Erase</button><button class="secondary" id="notesBtn">✎ Notes</button></div>
+    <div class="tool-group"><button class="secondary" id="hintBtn">✦ Hint</button><button class="secondary" id="checkBtn">✓ Check</button>
+    </div>
+  </div>
+  <div class="numbers" id="numbers" aria-label="Number pad"></div>
+  <div class="status" id="status" aria-live="polite">Select an empty cell, then choose a number.</div>
+  <div style="display:flex;justify-content:center;gap:9px;margin-top:7px"><button class="primary" id="newGameBtn">＋ New Game</button><button class="ghost" id="restartBtn">Restart puzzle</button></div>
+</section>
+<aside class="side">
+  <section class="panel side-panel">
+    <div class="tabs"><button class="active" data-tab="learn">Learn</button><button data-tab="stats">My progress</button><button data-tab="rules">Rules</button></div>
+    <div id="tabContent"></div>
+  </section>
+  <section class="panel side-panel">
+    <div class="side-title"><h3>Today's learning goal</h3><small>Daily practice</small></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Practice for 15 minutes</span><strong id="goalText">0 / 15 min</strong></div>
+    <div class="progress-track"><div class="progress-fill" id="goalBar"></div></div>
+    <p class="sub">Small, consistent sessions help you spot patterns faster.</p>
+  </section>
+</aside>
+</main>
+<div class="footer">Sudoku Master · Your progress is saved on this device · No account required</div>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle">Puzzle complete!</h3><p id="modalText"></p><div class="modal-actions">
+  <button class="secondary" id="modalSecond">Give Second Chance</button>
+  <button class="primary" id="modalNew">New Game</button>
+</div></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
